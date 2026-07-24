@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visor de imágenes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="viewer-shell">
+      <header class="toolbar" aria-label="Controles del visor">
+        <label class="open-button" for="image-input">Abrir imagen</label>
+        <input id="image-input" type="file" accept="image/*" />
+        <span id="image-name" class="image-name">Ninguna imagen seleccionada</span>
+        <div class="toolbar-actions">
+          <button id="zoom-out" type="button" aria-label="Alejar">−</button>
+          <output id="zoom-level" aria-live="polite">100%</output>
+          <button id="zoom-in" type="button" aria-label="Acercar">+</button>
+          <button id="fit-image" type="button">Ajustar</button>
+          <button id="reset-view" type="button">Restablecer</button>
+        </div>
+      </header>
+
+      <section id="canvas" class="canvas" aria-label="Área de visualización de imagen" tabindex="0">
+        <div id="empty-state" class="empty-state">
+          <strong>Arrastra una imagen aquí</strong>
+          <span>o usa el botón «Abrir imagen»</span>
+        </div>
+        <img id="image" alt="Imagen seleccionada" draggable="false" hidden />
+      </section>
+
+      <footer class="help">Rueda: zoom · Arrastra: mover · 0: ajustar · R: restablecer</footer>
+    </main>
+    <script src="viewer.js"></script>
+  </body>
+</html>
